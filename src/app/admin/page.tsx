@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
       return;
     }
 
-    setError("Invalid lock passcode. Please enter the correct code (04116) to open the admin dashboard.");
+    setError("Invalid passcode. Access denied.");
     setLoading(false);
   };
 
@@ -98,7 +98,7 @@ export default function AdminLoginPage() {
           <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-800 leading-relaxed flex items-start gap-2">
             <ShieldAlert className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
             <div>
-              <span className="font-bold">Developer Notice:</span> Firebase config is missing. Please enter the lock code <strong>04116</strong> to open the dashboard.
+              <span className="font-bold">Developer Notice:</span> Firebase config is missing. Please enter the authorized admin passcode to open the dashboard.
             </div>
           </div>
         )}
@@ -117,7 +117,7 @@ export default function AdminLoginPage() {
             </label>
             <input
               type="text"
-              placeholder="Enter passcode (04116) or email"
+              placeholder="Enter passcode or email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:border-indigo-600 focus:outline-none bg-gray-50/50 text-sm"
